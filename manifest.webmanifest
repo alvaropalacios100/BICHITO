@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "BICHITO",
+  "short_name": "BICHITO",
+  "lang": "es",
+  "description": "Cuida a Bichito y descubre su barrio.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#493577",
+  "theme_color": "#493577",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
