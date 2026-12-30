@@ -1,9 +1,9 @@
-// BICHITO v0.88 — offline shell and deferred audio cache.
+// BICHITO v0.89 — offline shell and deferred audio cache.
 const PREFIX='bichito-pwa:'+self.registration.scope+':';
-const CACHE=PREFIX+'0.88';
+const CACHE=PREFIX+'0.89';
 const INDEX=new URL('./index.html',self.registration.scope).href;
 const urls=names=>names.map(name=>new URL(name,self.registration.scope).href);
-const SHELL=urls(['./index.html','./manifest.webmanifest','./icon-192-v88.png','./icon-512-v88.png']);
+const SHELL=urls(['./index.html','./manifest.webmanifest','./icon-192-v89.png','./icon-512-v89.png']);
 const AUDIO=urls(["bichito-audio-01-f9571e8707.mp3", "bichito-audio-02-e8265680bb.mp3", "bichito-audio-03-4bc6a1ed76.mp3", "bichito-audio-04-9d6e044fd9.mp3", "bichito-audio-05-109a2b2c6d.mp3", "bichito-audio-06-1c0a3be198.mp3", "bichito-audio-07-8cb4ef13e7.mp3", "bichito-audio-08-a6d8944e9b.mp3", "bichito-audio-09-6b358e786a.mp3", "bichito-audio-10-ef7bcf0fa4.mp3", "bichito-audio-11-a4ff478a5d.mp3", "bichito-audio-12-e8ac20960c.mp3", "bichito-audio-13-19ae0f1d67.mp3", "bichito-audio-14-f56550a9dd.mp3", "bichito-audio-15-81baf82998.mp3", "bichito-audio-16-012a7462bc.mp3", "bichito-audio-17-1e9904c994.mp3", "bichito-audio-18-aae456555e.mp3", "bichito-audio-19-59e9a34d95.mp3", "bichito-audio-20-b54ef8a664.mp3", "bichito-audio-21-3aaa026439.mp3", "bichito-audio-22-6d36c42e98.mp3"]);
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
@@ -14,7 +14,7 @@ async function warmAudio(){
  async function worker(){while(i<AUDIO.length){const url=AUDIO[i++];try{if(!await c.match(url)){const r=await fetch(url);if(r.ok&&r.status===200)await c.put(url,r)}}catch{}}}
  await Promise.all([worker(),worker()]);
 }
-self.addEventListener('message',e=>{if(e.data?.type==='BICHITO_WARM_AUDIO_88'){if(!warming)warming=warmAudio().finally(()=>warming=null);e.waitUntil(warming)}});
+self.addEventListener('message',e=>{if(e.data?.type==='BICHITO_WARM_AUDIO_89'){if(!warming)warming=warmAudio().finally(()=>warming=null);e.waitUntil(warming)}});
 async function audioResponse(req){
  const c=await caches.open(CACHE),url=req.url;
  // Fetch the complete audio once to support future offline seeks.
