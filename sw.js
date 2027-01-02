@@ -1,6 +1,6 @@
-// BICHITO v0.89 — offline shell and deferred audio cache.
+// BICHITO v0.92 — offline shell and deferred audio cache.
 const PREFIX='bichito-pwa:'+self.registration.scope+':';
-const CACHE=PREFIX+'0.89';
+const CACHE=PREFIX+'0.92';
 const INDEX=new URL('./index.html',self.registration.scope).href;
 const urls=names=>names.map(name=>new URL(name,self.registration.scope).href);
 const SHELL=urls(['./index.html','./manifest.webmanifest','./icon-192-v89.png','./icon-512-v89.png']);
@@ -14,7 +14,7 @@ async function warmAudio(){
  async function worker(){while(i<AUDIO.length){const url=AUDIO[i++];try{if(!await c.match(url)){const r=await fetch(url);if(r.ok&&r.status===200)await c.put(url,r)}}catch{}}}
  await Promise.all([worker(),worker()]);
 }
-self.addEventListener('message',e=>{if(e.data?.type==='BICHITO_WARM_AUDIO_89'){if(!warming)warming=warmAudio().finally(()=>warming=null);e.waitUntil(warming)}});
+self.addEventListener('message',e=>{if(e.data?.type==='BICHITO_WARM_AUDIO_92'){if(!warming)warming=warmAudio().finally(()=>warming=null);e.waitUntil(warming)}});
 async function audioResponse(req){
  const c=await caches.open(CACHE),url=req.url;
  // Fetch the complete audio once to support future offline seeks.
